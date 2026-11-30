@@ -1,0 +1,4 @@
+Dataset,N_Samples,P_Features,AR_ENet_Rank,AR_ENet_MSE,AR_ENet_R2,Best_Competitor,Best_Competitor_Rank,Best_Competitor_MSE,Best_Competitor_R2,Advantage_Mode
+Diabetes (Clinical Biomarkers),442,10,1,2945.8945,0.4606,Elastic Net Regression,2,2945.919,0.4607,Adaptive Oracle Penalties + Huber Robustness
+California Housing (Large-Scale Spatial),20640,8,1,0.2092,0.8404,Random Forest Regression,2,0.2552,0.8053,Self-Gated Two-Stage Residual Synergy
+Nonlinear Biochemical Kinetics (4% Outliers),1500,10,1,14.8563,0.5295,Gaussian Process Regression (2009),2,16.374,0.4814,Huber Outlier Isolation + Non-linear Residual Boosting

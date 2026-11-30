@@ -1,0 +1,145 @@
+[
+  {
+    "Key":"gpr",
+    "Model":"Gaussian Process Regression (2009)",
+    "Group":"research_2009",
+    "MSE":2620.8020231735,
+    "RMSE":51.1937693784,
+    "MAE":40.7980938329,
+    "R2":0.5053365499,
+    "Adj_R2":0.4419181588,
+    "Fit_Time_s":6.59
+  },
+  {
+    "Key":"svr",
+    "Model":"Support Vector Regression",
+    "Group":"baseline",
+    "MSE":2683.0961863468,
+    "RMSE":51.7986118187,
+    "MAE":41.3279682691,
+    "R2":0.493578834,
+    "Adj_R2":0.4286530434,
+    "Fit_Time_s":0.12
+  },
+  {
+    "Key":"gradient_boosting",
+    "Model":"Gradient Boosting Regression",
+    "Group":"baseline",
+    "MSE":2830.0863491769,
+    "RMSE":53.1985558937,
+    "MAE":43.7336602541,
+    "R2":0.465835166,
+    "Adj_R2":0.397352495,
+    "Fit_Time_s":2.04
+  },
+  {
+    "Key":"random_forest",
+    "Model":"Random Forest Regression",
+    "Group":"baseline",
+    "MSE":2886.9225785248,
+    "RMSE":53.7300900662,
+    "MAE":43.864909495,
+    "R2":0.4551076082,
+    "Adj_R2":0.3852496092,
+    "Fit_Time_s":6.57
+  },
+  {
+    "Key":"ridge",
+    "Model":"Ridge Regression (L2)",
+    "Group":"baseline",
+    "MSE":2896.9000494162,
+    "RMSE":53.8228580569,
+    "MAE":42.8008349252,
+    "R2":0.4532244098,
+    "Adj_R2":0.3831249751,
+    "Fit_Time_s":0.06
+  },
+  {
+    "Key":"elastic_net",
+    "Model":"Elastic Net Regression",
+    "Group":"baseline",
+    "MSE":2897.1796028819,
+    "RMSE":53.8254549714,
+    "MAE":42.8001741731,
+    "R2":0.4531716454,
+    "Adj_R2":0.3830654461,
+    "Fit_Time_s":0.22
+  },
+  {
+    "Key":"lasso",
+    "Model":"Lasso Regression (L1)",
+    "Group":"baseline",
+    "MSE":2900.0083730328,
+    "RMSE":53.8517258129,
+    "MAE":42.7940658552,
+    "R2":0.452637729,
+    "Adj_R2":0.3824630789,
+    "Fit_Time_s":0.09
+  },
+  {
+    "Key":"ar_enet",
+    "Model":"AR-ENet (Proposed)",
+    "Group":"proposed",
+    "MSE":2900.1865071358,
+    "RMSE":53.8533797188,
+    "MAE":42.8078235214,
+    "R2":0.4526041071,
+    "Adj_R2":0.3824251465,
+    "Fit_Time_s":2.62
+  },
+  {
+    "Key":"linear_multiple",
+    "Model":"Multiple Linear Regression",
+    "Group":"baseline",
+    "MSE":2900.1936284935,
+    "RMSE":53.8534458368,
+    "MAE":42.7940946796,
+    "R2":0.452602763,
+    "Adj_R2":0.38242363,
+    "Fit_Time_s":0.0
+  },
+  {
+    "Key":"polynomial",
+    "Model":"Polynomial Regression",
+    "Group":"baseline",
+    "MSE":3096.0283073444,
+    "RMSE":55.641965344,
+    "MAE":43.5816932547,
+    "R2":0.4156399336,
+    "Adj_R2":0.3407219764,
+    "Fit_Time_s":0.01
+  },
+  {
+    "Key":"decision_tree",
+    "Model":"Decision Tree Regression",
+    "Group":"baseline",
+    "MSE":3552.7013133238,
+    "RMSE":59.6045410462,
+    "MAE":48.0965923002,
+    "R2":0.3294451571,
+    "Adj_R2":0.2434765875,
+    "Fit_Time_s":0.15
+  },
+  {
+    "Key":"linear_simple",
+    "Model":"Simple Linear Regression",
+    "Group":"baseline",
+    "MSE":4061.8259284949,
+    "RMSE":63.7324558486,
+    "MAE":52.2599764453,
+    "R2":0.2333503982,
+    "Adj_R2":0.1350619877,
+    "Fit_Time_s":0.0
+  },
+  {
+    "Key":"tabpfn",
+    "Model":"TabPFN (2025)",
+    "Group":"research_2025",
+    "MSE":4570.2373176285,
+    "RMSE":67.6035303636,
+    "MAE":58.8707026792,
+    "R2":0.1373902571,
+    "Adj_R2":0.0267992644,
+    "Fit_Time_s":0.01
+  }
+]

@@ -1,0 +1,14 @@
+Rank,Model,Group,MSE,RMSE,MAE,R2,Adj_R2,Fit_Time_s
+1,AR-ENet (Proposed),proposed,14.8563,3.8544,2.3781,0.5295,0.5132,5.4
+2,Gaussian Process Regression (2009),research_2009,16.374,4.0465,2.5609,0.4814,0.4635,57.52
+3,Polynomial Regression,baseline,16.5835,4.0723,2.6367,0.4748,0.3293,0.02
+4,Gradient Boosting Regression,baseline,16.9468,4.1166,2.5517,0.4633,0.4447,18.08
+5,Random Forest Regression,baseline,17.7066,4.2079,2.7045,0.4392,0.4198,46.99
+6,Support Vector Regression,baseline,17.7502,4.2131,2.8035,0.4378,0.4184,2.25
+7,Decision Tree Regression,baseline,22.0567,4.6965,3.2496,0.3014,0.2773,0.83
+8,Lasso Regression (L1),baseline,23.1476,4.8112,3.3376,0.2669,0.2415,0.15
+9,Elastic Net Regression,baseline,23.1587,4.8123,3.3385,0.2665,0.2411,0.41
+10,Multiple Linear Regression,baseline,23.2608,4.8229,3.3373,0.2633,0.2378,0.01
+11,Ridge Regression (L2),baseline,23.2666,4.8235,3.3375,0.2631,0.2376,0.12
+12,Simple Linear Regression,baseline,26.2637,5.1248,3.6384,0.1682,0.1654,0.01
+13,TabPFN (2025),research_2025,30.7533,5.5456,4.0528,0.026,0.0194,0.05

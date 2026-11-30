@@ -1,0 +1,41 @@
+[
+  {
+    "Dataset":"Diabetes (Clinical Biomarkers)",
+    "N_Samples":442,
+    "P_Features":10,
+    "AR_ENet_Rank":1,
+    "AR_ENet_MSE":2945.8945,
+    "AR_ENet_R2":0.4606,
+    "Best_Competitor":"Elastic Net Regression",
+    "Best_Competitor_Rank":2,
+    "Best_Competitor_MSE":2945.919,
+    "Best_Competitor_R2":0.4607,
+    "Advantage_Mode":"Adaptive Oracle Penalties + Huber Robustness"
+  },
+  {
+    "Dataset":"California Housing (Large-Scale Spatial)",
+    "N_Samples":20640,
+    "P_Features":8,
+    "AR_ENet_Rank":1,
+    "AR_ENet_MSE":0.2092,
+    "AR_ENet_R2":0.8404,
+    "Best_Competitor":"Random Forest Regression",
+    "Best_Competitor_Rank":2,
+    "Best_Competitor_MSE":0.2552,
+    "Best_Competitor_R2":0.8053,
+    "Advantage_Mode":"Self-Gated Two-Stage Residual Synergy"
+  },
+  {
+    "Dataset":"Nonlinear Biochemical Kinetics (4% Outliers)",
+    "N_Samples":1500,
+    "P_Features":10,
+    "AR_ENet_Rank":1,
+    "AR_ENet_MSE":14.8563,
+    "AR_ENet_R2":0.5295,
+    "Best_Competitor":"Gaussian Process Regression (2009)",
+    "Best_Competitor_Rank":2,
+    "Best_Competitor_MSE":16.374,
+    "Best_Competitor_R2":0.4814,
+    "Advantage_Mode":"Huber Outlier Isolation + Non-linear Residual Boosting"
+  }
+]
