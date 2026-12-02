@@ -133,6 +133,3 @@ regression_project/
    print(f"MSE: {mean_squared_error(y_test, y_pred):.4f}")
    print(f"R2:  {r2_score(y_test, y_pred):.4f}")
    ```
-
-3. **View the presentation poster**:
-   Open `reports/poster.html` in any web browser, or view the 4K render at `reports/poster_presentation_2401CS54.png`.
