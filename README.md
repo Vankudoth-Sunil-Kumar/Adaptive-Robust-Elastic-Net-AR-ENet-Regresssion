@@ -29,18 +29,10 @@ This repository presents the design, mathematical justification, and leak-free e
 
 `AR-ENet` adapts automatically across linear, collinear, large-scale spatial, and heavy-tailed outlier regimes without manual tuning or dataset-specific branching.
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="reports/poster_assets/fig_architecture.png" alt="AR-ENet Architecture" width="100%" />
-      <br /><sub><b>Figure 1:</b> Two-stage AR-ENet architecture with Huber IRLS & CV self-gating</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="reports/AR_ENet_Flowchart.png" alt="AR-ENet Execution Flowchart" width="100%" />
-      <br /><sub><b>Figure 2:</b> End-to-end execution & leak-free evaluation pipeline</sub>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <img src="reports/AR_ENet_Flowchart.png" alt="AR-ENet Execution Flowchart" width="88%" />
+  <br /><sub><b>Figure 1:</b> End-to-end AR-ENet execution & leak-free evaluation pipeline</sub>
+</div>
 
 ---
 
@@ -133,17 +125,10 @@ All research deliverables are included in [`reports/`](reports/):
 
 | Deliverable | Format | Link |
 | :--- | :---: | :--- |
+| **Presentation Poster** | PDF | [`reports/SunilKumar_2401CS54_Poster.pdf`](reports/SunilKumar_2401CS54_Poster.pdf) |
 | **Technical Report** | PDF | [`reports/AR_ENet_Report_2401CS54.pdf`](reports/AR_ENet_Report_2401CS54.pdf) |
 | **Technical Report (Markdown)** | Markdown | [`reports/final_project_report.md`](reports/final_project_report.md) |
 | **LaTeX Source** | `.tex` | [`reports/report.tex`](reports/report.tex) |
-| **Presentation Poster** | PDF | [`reports/SunilKumar_2401CS54_Poster.pdf`](reports/SunilKumar_2401CS54_Poster.pdf) |
-| **Interactive Poster** | HTML | [`reports/poster.html`](reports/poster.html) |
-| **4K Poster Render** | PNG | [`reports/poster_presentation_2401CS54.png`](reports/poster_presentation_2401CS54.png) |
-
-<div align="center">
-  <img src="reports/poster_presentation_2401CS54.png" alt="AR-ENet Presentation Poster" width="92%" />
-  <br /><sub><b>Presentation Poster:</b> Full visual summary (<a href="reports/SunilKumar_2401CS54_Poster.pdf">PDF</a> • <a href="reports/poster.html">Interactive HTML</a>)</sub>
-</div>
 
 ---
 
@@ -201,13 +186,11 @@ regression_project/
 │   ├── housing/
 │   ├── nonlinear_kinetics/
 │   └── cross_dataset_summary/
-├── reports/                              # Reports, LaTeX source, flowchart & posters
+├── reports/                              # Reports, LaTeX source, flowchart & poster
 │   ├── AR_ENet_Report_2401CS54.pdf
 │   ├── SunilKumar_2401CS54_Poster.pdf
 │   ├── final_project_report.md
 │   ├── report.tex
-│   ├── poster.html
-│   ├── poster_presentation_2401CS54.png
 │   ├── AR_ENet_Flowchart.png
 │   └── poster_assets/
 ├── config.py                             # Central experiment & metric configuration
