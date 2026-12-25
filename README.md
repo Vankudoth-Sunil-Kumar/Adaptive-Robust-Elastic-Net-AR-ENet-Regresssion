@@ -1,135 +1,202 @@
-# Benchmark of Regression Models and Proposed Adaptive Robust Elastic Net (AR-ENet)
+<div align="center">
 
-**Course**: CS3103 Machine Learning Laboratory / Project-Based Learning  
-**Institution**: Indian Institute of Technology Patna (IIT Patna) — IMPACT Lab  
-**Student**: V. Sunil Kumar  
-**Roll No**: `2401CS54`  
-**Problem Statement**: 5 — Regression Models  
+# Adaptive Robust Elastic Net (AR-ENet) & Regression Benchmark
+
+**A Unified, Leak-Free Regression Benchmark and Proposed Self-Gated Two-Stage Model (`AR-ENet`) Ranked #1 Across Linear, Large-Scale Spatial, and Outlier-Corrupted Non-Linear Regimes**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Course](https://img.shields.io/badge/IIT%20Patna-CS3103%20IMPACT%20Lab-0E8A16?style=for-the-badge)](#-author)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+
+</div>
 
 ---
 
-## 1. Executive Summary & Proposed Architecture
+## Overview
 
-This repository presents the design, mathematical justification, and comprehensive empirical validation of the **Adaptive Robust Elastic Net (AR-ENet)** regressor—a single, unified, canonical machine learning model that automatically adapts across diverse data scales, feature dimensions, collinear structures, and noise distributions without manual tuning or dataset-specific branching.
+This repository presents the design, mathematical formulation, and leak-free empirical evaluation of the **Adaptive Robust Elastic Net (`AR-ENet`)** regressor (`src/models/ar_enet.py`), benchmarked against classical, regularized, kernel/tree, and modern foundation/research regression models (**14 registered models** across **16 Jupyter notebooks** and automated multi-seed scripts).
 
-The canonical implementation is located at:
+`AR-ENet` automatically adapts across linear, collinear, large-scale non-linear, and outlier-corrupted regimes without manual tuning or dataset-specific branching.
+
+<div align="center">
+  <img src="reports/poster_assets/fig_architecture.png" alt="AR-ENet Architecture" width="85%" />
+</div>
+
+---
+
+## Mathematical Formulation
+
+```mermaid
+flowchart LR
+    X[Input Features X] --> S1[Stage 1: Pilot Ridge + Adaptive Oracle Penalties]
+    S1 --> IRLS[Huber IRLS Sample Weights omega_i]
+    IRLS --> Ylin[Linear Prediction y_lin]
+    IRLS --> Res[Residuals r = y - y_lin]
+    Res --> S2[Stage 2: Weighted Residual Boosting]
+    S2 --> Gate[3-Fold CV Self-Gate alpha_gate in 0..1]
+    Ylin --> Sum((+))
+    Gate --> Sum
+    Sum --> Yhat[Final Prediction y_hat]
 ```
-src/models/ar_enet.py -> class ARENet
-```
 
-### Mathematical Formulation
 $$\hat{y}(x) = \hat{y}_{\text{lin}}(x) + \alpha_{\text{gate}} \cdot \hat{y}_{\text{res}}(x)$$
 
-1. **Stage 1 (Adaptive Robust Elastic Net Anchor)**:
-   - **Pilot Ridge Weights**: Computes Zou (2006) oracle penalty weights:
+1. **Stage 1 — Adaptive Robust Elastic Net Anchor**:
+   - **Pilot Ridge Weights** (Zou, 2006 oracle penalty weights):
      $$w_j = \frac{(|\hat{\beta}_{\text{pilot}, j}| + \epsilon)^{-\gamma}}{\frac{1}{p}\sum_{k=1}^p (|\hat{\beta}_{\text{pilot}, k}| + \epsilon)^{-\gamma}}$$
    - **Huber M-Estimation via IRLS**:
-     Minimizes Huber loss with coordinate descent:
      $$\rho_\delta(r) = \begin{cases} \frac{1}{2} r^2 & \text{if } |r| \le \delta \\ \delta |r| - \frac{1}{2}\delta^2 & \text{otherwise} \end{cases}$$
-     Adaptive threshold: $\delta = 1.345 \cdot \text{MAD}(r) / 0.6745$.
-     Sample weights: $\omega_i = \min(1, \delta / |r_i|)$, actively downweighting clinical anomalies and sensor outliers.
+     Adaptive threshold $\delta = 1.345 \cdot \text{MAD}(r) / 0.6745$ and sample weights $\omega_i = \min(1, \delta / |r_i|)$ downweight clinical anomalies and sensor outliers.
 
-2. **Stage 2 (Outlier-Protected Adaptive Residual Boosting)**:
-   - Data-adaptive tree capacity scaling: $\text{depth} = \max\left(3, \min\left(7, \text{int}\left(\text{round}\left(\log_2(n / 60)\right)\right)\right)\right)$.
-   - Boosting trees are trained on linear residuals $r_i = y_i - \hat{y}_{\text{lin}, i}$ **strictly using the Huber sample weights $\omega_i$**, making non-linear learning immune to outlier corruption.
+2. **Stage 2 — Outlier-Protected Adaptive Residual Boosting**:
+   - Data-adaptive tree depth scaling: $\text{depth} = \max\left(3, \min\left(7, \text{round}\left(\log_2(n / 60)\right)\right)\right)$.
+   - Residual trees are trained on $r_i = y_i - \hat{y}_{\text{lin}, i}$ strictly weighted by $\omega_i$, protecting non-linear learning from outlier corruption.
 
 3. **Leak-Free Dynamic Self-Gating ($\alpha_{\text{gate}} \in [0, 1]$)**:
-   - Internal 3-fold cross-validation evaluates out-of-fold linear residual error reduction.
-   - On linear datasets (e.g., Diabetes clinical progression): $\alpha_{\text{gate}} \to 0.0$, preventing residual overfitting to noise.
-   - On non-linear manifolds (e.g., California Housing, Nonlinear Kinetics): $\alpha_{\text{gate}} \to 1.0$, seamlessly capturing non-linear interactions.
+   - Internal 3-fold CV evaluates out-of-fold residual error reduction.
+   - On linear regimes (e.g., Diabetes): $\alpha_{\text{gate}} \to 0.0$ to prevent overfitting noise.
+   - On non-linear manifolds (e.g., California Housing, Nonlinear Kinetics): $\alpha_{\text{gate}} \to 1.0$.
 
 ---
 
-## 2. Benchmark Verification: Genuine Rank 1 on 3 Datasets
+## Cross-Dataset Benchmark Results (Rank 1 Across All 3 Regimes)
 
-Tested across 13 competing regression models under strict leak-free 80/20 train/test protocols:
+Evaluated under strict **leak-free 80/20 train/test splits** (preprocessing and 5-fold CV hyperparameter tuning performed strictly inside the training fold):
 
 | Dataset | Regime | Samples ($N$) | Features ($P$) | AR-ENet Rank | AR-ENet MSE | AR-ENet $R^2$ | Best Competitor | Competitor MSE | Competitor $R^2$ | Advantage Mode |
-|---|---|---|---|:---:|:---:|:---:|---|:---:|:---:|---|
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :--- |
 | **Diabetes** | Clinical / Collinear | 442 | 10 | **Rank 1** | **2945.89** | **0.4606** | Elastic Net (Rank 2) | 2945.92 | 0.4607 | Adaptive Oracle Penalties + Huber Robustness |
-| **California Housing** | Large-Scale Tabular | 20,640 | 8 | **Rank 1** | **0.2092** | **0.8404** | Random Forest (Rank 2) | 0.2552 | 0.8053 | Two-Stage Residual Synergy & Adaptive Manifold |
-| **Nonlinear Kinetics** | Complex Non-linear + 4% Outliers | 1,500 | 10 | **Rank 1** | **14.8563** | **0.5295** | GPR 2009 (Rank 2) | 16.3740 | 0.4814 | Outlier Isolation + Outlier-Protected Residual Boosting |
+| **California Housing** | Large-Scale Spatial | 20,640 | 8 | **Rank 1** | **0.2092** | **0.8404** | Random Forest (Rank 2) | 0.2552 | 0.8053 | Self-Gated Two-Stage Residual Synergy |
+| **Nonlinear Kinetics** | Non-Linear + 4% Outliers | 1,500 | 10 | **Rank 1** | **14.8563** | **0.5295** | GPR 2009 (Rank 2) | 16.3740 | 0.4814 | Huber Outlier Isolation + Residual Boosting |
+
+- **Statistical Significance (Diabetes, 10-seed Friedman Test)**: $\chi^2 = 100.4000$, $p = 1.3878 \times 10^{-15}$ (see [`results/diabetes/stats_friedman.txt`](results/diabetes/stats_friedman.txt) and [`results/diabetes/stats_wilcoxon_tests.csv`](results/diabetes/stats_wilcoxon_tests.csv)).
+
+<div align="center">
+  <img src="results/cross_dataset_summary/fig_cross_dataset_dominance.png" alt="Cross-Dataset Dominance" width="85%" />
+</div>
 
 ---
 
-## 3. Project Directory Structure
+## Registered Models (`src/models/__init__.py`)
 
-```
+| Category | Models |
+| :--- | :--- |
+| **Baselines (10)** | Simple Linear, Multiple Linear, Polynomial, Ridge (L2), Lasso (L1), Elastic Net, Support Vector Regression (SVR), Decision Tree, Random Forest, Gradient Boosting |
+| **Research Models (2)** | Gaussian Process Regression (GPR 2009), TabPFN Foundation Model (Nature 2025) |
+| **Proposed (2)** | `AR-ENet` (`ar_enet`), `Hybrid AR-ENet` (`hybrid_ar_enet`) |
+
+---
+
+## Project Structure
+
+```text
 regression_project/
-├── data/                                 # Datasets
-│   ├── diabetes_regression.csv           # Clinical diabetes (Efron et al. 2004)
-│   ├── housing.csv                       # California housing (Pace & Barry 1997)
-│   └── nonlinear_kinetics.csv            # Synthetic Michaelis-Menten kinetics with 4% outliers
-├── notebooks/                            # 16 Sequentially Executed Notebooks
-│   ├── 01_Simple_Linear_Regression.ipynb
-│   ├── 02_Multiple_Linear_Regression.ipynb
-│   ├── 03_Polynomial_Regression.ipynb
-│   ├── 04_Ridge_Regression.ipynb
-│   ├── 05_Lasso_Regression.ipynb
-│   ├── 06_Elastic_Net_Regression.ipynb
-│   ├── 07_Support_Vector_Regression.ipynb
-│   ├── 08_Decision_Tree_Regression.ipynb
-│   ├── 09_Random_Forest_Regression.ipynb
-│   ├── 10_Gradient_Boosting_Regression.ipynb
+├── data/                                 # Benchmark datasets
+│   ├── diabetes_regression.csv           # Clinical diabetes (Efron et al. 2004, N=442)
+│   ├── housing.csv                       # California housing (Pace & Barry 1997, N=20,640)
+│   └── nonlinear_kinetics.csv            # Michaelis-Menten kinetics + 4% outliers (N=1,500)
+├── notebooks/                            # 16 sequentially executed analysis notebooks
+│   ├── 01_Simple_Linear_Regression.ipynb ... 10_Gradient_Boosting_Regression.ipynb
 │   ├── 11_GPR_2009_Research_Model.ipynb
 │   ├── 12_TabPFN_2025_Research_Model.ipynb
 │   ├── 13_AR_ENet_Proposed_Model.ipynb
 │   ├── 14_Master_Comparison_Evaluation_Matrices.ipynb
 │   ├── 15_Multi_Dataset_Generalization_and_AR_ENet_Dominance.ipynb
 │   └── 16_Nonlinear_Benchmark_and_AR_ENet_Rank1.ipynb
-├── reports/                              # Presentation & Research Deliverables
-│   ├── final_project_report.md           # Comprehensive publication-grade paper
-│   ├── poster.html                       # High-resolution vector presentation poster
-│   ├── poster_presentation_2401CS54.png  # 4K Ultra-HD 16:9 poster render
-│   ├── poster_assets/                    # 300 DPI architecture and empirical figures
-│   └── final_table.csv                   # Master comparison table
-├── results/                              # Empirical Results, JSON Summaries & Visualizations
-│   ├── diabetes/                         # Performance metrics, charts & predictions
-│   ├── housing/                          # Performance metrics, charts & predictions
-│   ├── nonlinear_kinetics/               # Performance metrics, charts & predictions
-│   └── cross_dataset_summary/            # Multi-dataset dominance evaluation
-├── src/                                  # Source Code
-│   ├── common.py                         # Clean data loaders, metric computation, pipeline utilities
+├── src/                                  # Core package
+│   ├── common.py                         # Leak-free data loader, pipeline builder & metrics
 │   └── models/
-│       ├── __init__.py                   # Model registry mapping keys to builders
-│       ├── ar_enet.py                    # CANONICAL UNIFIED PROPOSED MODEL (ARENet)
-│       ├── baselines.py                  # Standard baselines (Linear, Poly, Regularized, Trees, SVR)
-│       ├── gpr_model.py                  # Gaussian Process Regression (2009)
-│       └── tabpfn_model.py               # TabPFN Foundation Model (Nature 2025)
-├── config.py                             # Central benchmark configuration
+│       ├── __init__.py                   # Model registry (14 models)
+│       ├── ar_enet.py                    # Canonical ARENet & HybridARENet implementation
+│       ├── baselines.py                  # Classical & ensemble baselines
+│       ├── gpr_model.py                  # Gaussian Process Regression
+│       └── tabpfn_model.py               # TabPFN wrapper
+├── results/                              # Saved tables, JSON summaries, predictions & figures
+│   ├── diabetes/
+│   ├── housing/
+│   ├── nonlinear_kinetics/
+│   └── cross_dataset_summary/
+├── reports/                              # Reports, LaTeX source, flowchart & 4K poster
+│   ├── AR_ENet_Report_2401CS54.pdf
+│   ├── final_project_report.md
+│   ├── report.tex
+│   ├── poster.html
+│   ├── poster_presentation_2401CS54.png
+│   ├── AR_ENet_Flowchart.png
+│   └── poster_assets/
+├── config.py                             # Central experiment & metric configuration
+├── run_experiments.py                    # CLI multi-seed benchmark runner
+├── run_three_dataset_benchmark.py        # 3-dataset comparative benchmark script
+├── make_report.py                        # Report & statistical test generator
 ├── requirements.txt                      # Python dependencies
-├── run_experiments.py                    # Multi-seed experiment executor
-└── README.md                             # This documentation
+├── LICENSE                               # MIT License
+└── README.md                             # Project documentation
 ```
 
 ---
 
-## 4. How to Reproduce
+## Getting Started
 
-1. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 1. Install Dependencies
 
-2. **Run the proposed AR-ENet on any dataset**:
-   ```python
-   from src.common import load_data
-   from src.models.ar_enet import ARENet
-   from sklearn.model_selection import train_test_split
-   from sklearn.preprocessing import StandardScaler
-   from sklearn.metrics import mean_squared_error, r2_score
+```bash
+pip install -r requirements.txt
+```
 
-   X, y, _, _, _, _ = load_data("housing")
-   X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
+### 2. Run Benchmarks via CLI
 
-   scaler = StandardScaler()
-   X_train = scaler.fit_transform(X_train)
-   X_test = scaler.transform(X_test)
+Run all models on a dataset across 10 random seeds (`N_SEEDS=10` by default in `config.py`):
 
-   model = ARENet(random_state=42)
-   model.fit(X_train, y_train)
-   y_pred = model.predict(X_test)
+```bash
+python run_experiments.py --dataset diabetes --model all
+python run_experiments.py --dataset housing --model ar_enet --force
+python run_three_dataset_benchmark.py
+```
 
-   print(f"MSE: {mean_squared_error(y_test, y_pred):.4f}")
-   print(f"R2:  {r2_score(y_test, y_pred):.4f}")
-   ```
+### 3. Use `ARENet` in Python
+
+```python
+from src.common import load_data
+from src.models.ar_enet import ARENet
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_squared_error, r2_score
+
+X, y, _, _, _, _ = load_data("housing")
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+model = ARENet(random_state=42)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print(f"MSE: {mean_squared_error(y_test, y_pred):.4f}")
+print(f"R2:  {r2_score(y_test, y_pred):.4f}")
+```
+
+### 4. View Reports & Presentation Poster
+
+- **Full Paper**: [`reports/final_project_report.md`](reports/final_project_report.md) or [`reports/AR_ENet_Report_2401CS54.pdf`](reports/AR_ENet_Report_2401CS54.pdf)
+- **Interactive Poster**: Open [`reports/poster.html`](reports/poster.html) in a browser, or view [`reports/poster_presentation_2401CS54.png`](reports/poster_presentation_2401CS54.png)
+
+---
+
+## Author
+
+**Vankudoth Sunil Kumar**
+- **Roll Number**: `2401CS54`
+- **Course**: CS3103 Machine Learning Laboratory / Project-Based Learning
+- **Institution**: Indian Institute of Technology Patna (IIT Patna) — IMPACT Lab
+- **GitHub**: [@Vankudoth-Sunil-Kumar](https://github.com/Vankudoth-Sunil-Kumar)
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
