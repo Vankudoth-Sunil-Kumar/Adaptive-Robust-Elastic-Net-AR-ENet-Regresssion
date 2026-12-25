@@ -1,0 +1,14 @@
+Best_Model,Compared_Model,Mean_RMSE_Diff,Best_Wins,p_value,p_holm,Significant_p<0.05
+AR-ENet (Proposed),Elastic Net Regression,0.0084,6/10,0.9219,1.0,False
+AR-ENet (Proposed),Ridge Regression (L2),0.0329,6/10,0.6953,1.0,False
+AR-ENet (Proposed),Lasso Regression (L1),0.0366,5/10,0.9219,1.0,False
+AR-ENet (Proposed),Gaussian Process Regression (2009),0.093,5/10,0.8457,1.0,False
+AR-ENet (Proposed),Multiple Linear Regression,0.2441,7/10,0.084,0.5039,False
+AR-ENet (Proposed),Hybrid AR-ENet (Proposed),0.3656,7/10,0.1602,0.8008,False
+AR-ENet (Proposed),Support Vector Regression,1.4784,7/10,0.0645,0.4512,False
+AR-ENet (Proposed),Random Forest Regression,2.3326,9/10,0.0098,0.0781,False
+AR-ENet (Proposed),Gradient Boosting Regression,2.9922,10/10,0.002,0.0254,True
+AR-ENet (Proposed),Polynomial Regression,4.9189,10/10,0.002,0.0254,True
+AR-ENet (Proposed),Decision Tree Regression,8.0266,10/10,0.002,0.0254,True
+AR-ENet (Proposed),Simple Linear Regression,8.3888,10/10,0.002,0.0254,True
+AR-ENet (Proposed),TabPFN (2025),14.8659,10/10,0.002,0.0254,True

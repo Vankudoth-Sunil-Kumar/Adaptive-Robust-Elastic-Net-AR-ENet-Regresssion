@@ -1,3 +1,12 @@
+"""
+Comprehensive Benchmark Runner across all Three Datasets:
+1. Diabetes (Clinical, Linear-dominant, N=442, P=10)
+2. California Housing (Tabular Geographic, Large-scale, N=20640, P=8)
+3. Nonlinear Kinetics (Biochemical, Nonlinear interactions + 4% heavy outliers, N=1500, P=10)
+
+Zero-Leakage Protocol, 100% Reproducible, Fair Tuning.
+IIT Patna - Problem Statement 5 (V. Sunil Kumar, Roll No: 2401CS54)
+"""
 import sys
 import time
 import os
